@@ -3,6 +3,15 @@ entries:
   moove:
   - apiVersion: v2
     appVersion: "20261124"
+    created: "2026-11-28T17:40:04.777520748Z"
+    digest: 31fea80c475e06d3195b3e167a9ed17f5e4c31923da87b66504f54ac24ea416b
+    name: moove
+    type: application
+    urls:
+    - https://github.com/EPFLiGHT/helm-charts/releases/download/moove-0.0.6/moove-0.0.6.tgz
+    version: 0.0.6
+  - apiVersion: v2
+    appVersion: "20261124"
     created: "2026-11-28T17:13:01.217397588Z"
     digest: c4d594afe81e96327faaa9f867e3ba97b82f7211ef6fd29dfbcd7bb46962bee7
     name: moove
@@ -46,4 +55,4 @@ entries:
     urls:
     - https://github.com/EPFLiGHT/helm-charts/releases/download/moove-0.0.1/moove-0.0.1.tgz
     version: 0.0.1
-generated: "2026-11-28T17:13:01.217408523Z"
+generated: "2026-11-28T17:40:04.777531094Z"
