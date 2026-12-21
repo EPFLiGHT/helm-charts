@@ -1,0 +1,17 @@
+image:
+  repository: ghcr.io/epflight/mmore
+  tag: sha-98cbaa1-gpu
+
+milvus:
+  uri: milvus.db
+  databaseName: mmore
+
+extraConfig: ""
+
+resources:
+  # limits:
+  #   gpu-vendor.example/example-gpu: 1
+
+persistence:
+  # volumeName: ""
+  # size: 10Gi

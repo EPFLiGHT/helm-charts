@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mmore
+data:
+  config: |
+    {{- with .Values.milvus }}
+    db:
+      uri: {{ .uri }}
+      name: {{ .databaseName }}
+    {{- end }}
+{{ .Values.extraConfig | indent 4 }}

@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mmore
+spec:
+  selector:
+    matchLabels:
+      {{- include "mmore.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        {{- include "mmore.labels" . | nindent 8 }}
+    spec:
+      initContainers:
+      {{- with .Values.milvus }}
+      {{- if get (.uri | urlParse) "scheme" }}
+      - name: create-database
+        image: quay.io/curl/curl:latest
+        command:
+          - sh
+          - -uxc
+          - |
+            out=`curl --fail --data '{"dbName":"{{ .databaseName }}"}'
+              {{ .uri }}/v2/vectordb/databases/create`
+            ret=$?
+            [ $ret -eq 0 ] || exit
+            echo "$out" | grep 'database already exist' && exit
+            exit $ret
+      {{- end }}
+      {{- end }}
+      containers:
+      - name: mmore
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        {{- with .Values.resources }}
+        resources:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        volumeMounts:
+          - name: config
+            mountPath: /config
+          - name: data
+            mountPath: /data
+          - name: models
+            mountPath: /home/mmoreuser/.cache
+        env:
+          - name: ROOT_OUT_DIR
+            value: /data
+        command: ["sh", "-xc", "cd /data && python3 -m mmore live-retrieval --config-file /config/config"]
+        ports:
+        - name: http
+          containerPort: 8000
+        startupProbe:
+          failureThreshold: 50
+          httpGet:
+            port: http
+        livenessProbe:
+          httpGet:
+            port: http
+        readinessProbe:
+          httpGet:
+            port: http
+      volumes:
+        - name: config
+          configMap:
+            name: mmore
+            items:
+              - key: config
+                path: config
+        - name: models
+          emptyDir:
+        {{ with .Values.persistence }}
+        - name: data
+          persistentVolumeClaim:
+            claimName: mmore
+        {{ end }}
