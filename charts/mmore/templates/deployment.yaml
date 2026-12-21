@@ -48,8 +48,8 @@ spec:
             mountPath: /home/mmoreuser/.cache
         env:
           - name: ROOT_OUT_DIR
-            value: /data
-        command: ["sh", "-xc", "cd /data && python3 -m mmore live-retrieval --config-file /config/config"]
+            value: {{ .Values.persistence | empty | not | ternary "/data" "/tmp" }}
+        command: ["sh", "-xc", "cd /$ROOT_OUT_DIR && python3 -m mmore live-retrieval --config-file /config/config"]
         ports:
         - name: http
           containerPort: 8000
