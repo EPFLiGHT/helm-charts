@@ -2,6 +2,14 @@ apiVersion: v1
 entries:
   mmore:
   - apiVersion: v2
+    created: "2026-12-21T14:30:23.108044562Z"
+    digest: 4839ca8c65fa70faee79016adab278dd455a3ef23d90537f5ee7003d017f2ef8
+    name: mmore
+    type: application
+    urls:
+    - https://github.com/EPFLiGHT/helm-charts/releases/download/mmore-0.0.2/mmore-0.0.2.tgz
+    version: 0.0.2
+  - apiVersion: v2
     created: "2026-12-21T14:08:22.63334102Z"
     digest: 84a8080530657370a4a7f12d169fc179d2c090486ec0cbf62addac617eefb33e
     name: mmore
@@ -118,4 +126,4 @@ entries:
     urls:
     - https://github.com/EPFLiGHT/helm-charts/releases/download/moove-0.0.1/moove-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-21T14:08:22.633367561Z"
+generated: "2026-12-21T14:30:23.395689092Z"
